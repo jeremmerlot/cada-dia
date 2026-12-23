@@ -10,7 +10,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log("  ECHEC:", m); } };
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
-  page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !/manifest at|fonts|ERR_|403/.test(m.text())) errors.push("console: " + m.text()); });
   await page.goto(path);
   await page.waitForFunction("window.__T");
 

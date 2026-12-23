@@ -8,6 +8,9 @@ if (/<\/script/i.test(js)) throw new Error("balise </script> trouvée dans le JS
 let html = src("template.html").replace("/*@CSS*/", () => src("style.css")).replace("/*@JS*/", () => js);
 fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "index.html"), html);
+// Service worker : version = empreinte de la page, pour que chaque build invalide l'ancien cache
+const ver = require("crypto").createHash("sha1").update(html).digest("hex").slice(0, 10);
+fs.writeFileSync(path.join(__dirname, "sw.js"), src("sw.template.js").replace("__VERSION__", ver));
 fs.writeFileSync(path.join(__dirname, "dist", "bundle.js"), js);
 // Variante de test : expose les internes (jamais publiée)
 const hook = `window.__T={get S(){return S},set S(v){S=v},get R(){return R},get route(){return route},evalTyped,norm,normStrict,UNITS,PLACEMENT,GX,W,SENT,ALLW,BLOCKS,unitStats,currentUnit,nextStep,srsUpdate,introduce,today,ymd,showItem,startSession,startPlacement,startCheckpoint,render,persist,stepSession,gen,initBlock,blockBase,streak,startedUnits,levelProgress,

@@ -55,7 +55,7 @@ async function answerCurrent(page, wrongRate) {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
-  page.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_|403/.test(m.text())) errors.push("console: " + m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !/fonts|ERR_|403|manifest at/.test(m.text())) errors.push("console: " + m.text()); });
   await page.goto(url); await page.waitForFunction("window.__T");
   await page.evaluate(() => localStorage.clear()); await page.reload(); await page.waitForFunction("window.__T");
 

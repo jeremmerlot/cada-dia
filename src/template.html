@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cada día</title>
+<meta name="claude:search" content="Cada día is a French-to-Spanish learning app for a daily 30-minute habit. A placement test estimates your level, then each day has five timed blocks: spaced-repetition review, new words, grammar, translation and listening. A wall of azulejo-style tiles tracks twelve units from A1 to B1, each validated by an end-of-unit check. Works like a language trainer or flashcard app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : carreaux d’azulejo. Cobalt pour l’action, safran pour le repère, neutres bleutés. Une colonne mobile, onglets en bas. */
+:root{
+  --bg:#f1f3f9;--surface:#ffffff;--surface-2:#e8ecf6;--ink:#0d1533;--ink-2:#4b5675;--line:#d9deec;--grid:#e7e7e7;
+  --cobalt:#1f48c9;--cobalt-text:#1f48c9;--on-cobalt:#ffffff;--cobalt-soft:#e3e9ff;
+  --saffron:#f0a900;--saffron-soft:#fff1cc;
+  --good:#0b8a25;--good-t:#006c10;--good-bg:#e4f6e8;--bad:#c9363a;--bad-t:#b3262b;--bad-bg:#fde8e8;--near:#7a5200;--near-bg:#fff3d6;
+  --s1:#257de0;--o1:#84b9f3;--o2:#257de0;--o3:#0f4a96;
+  --disp:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0f22;--surface:#131a35;--surface-2:#1b2447;--ink:#eef1fb;--ink-2:#a3adcc;--line:#273058;--grid:#303030;
+    --cobalt:#3d62e6;--cobalt-text:#8fa9ff;--on-cobalt:#ffffff;--cobalt-soft:#1b2650;
+    --saffron:#f5b83a;--saffron-soft:#2c2410;
+    --good:#2bb84a;--good-t:#53c556;--good-bg:#10261a;--bad:#e5595c;--bad-t:#ff8e90;--bad-bg:#2e1519;--near:#f5c15a;--near-bg:#2c2410;
+    --s1:#338ced;--o1:#1757ac;--o2:#338ced;--o3:#9dc8f7;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0f22;--surface:#131a35;--surface-2:#1b2447;--ink:#eef1fb;--ink-2:#a3adcc;--line:#273058;--grid:#303030;
+  --cobalt:#3d62e6;--cobalt-text:#8fa9ff;--on-cobalt:#ffffff;--cobalt-soft:#1b2650;
+  --saffron:#f5b83a;--saffron-soft:#2c2410;
+  --good:#2bb84a;--good-t:#53c556;--good-bg:#10261a;--bad:#e5595c;--bad-t:#ff8e90;--bad-bg:#2e1519;--near:#f5c15a;--near-bg:#2c2410;
+  --s1:#338ced;--o1:#1757ac;--o2:#338ced;--o3:#9dc8f7;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/*@CSS*/
+</style>
+</head>
+<body>
+<div class="app">
+  <main id="view" aria-live="polite"></main>
+  <nav id="tabs" class="tabs" aria-label="Navigation principale" hidden></nav>
+</div>
+<div id="layer"></div>
+<noscript><p style="padding:24px">Cette application a besoin de JavaScript.</p></noscript>
+<script>
+(function () {
+"use strict";
+/*@JS*/
+boot();
+})();
+</script>
+</body>
+</html>
